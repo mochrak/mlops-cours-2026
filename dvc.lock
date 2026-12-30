@@ -147,7 +147,7 @@ stages:
     outs:
     - path: models/model
       hash: md5
-      md5: 61f27a96bb3d4e479f98afd9b1a40543.dir
+      md5: 710099bd51f0354c2c0ad31996338d9d.dir
       size: 282185
       nfiles: 5
   evaluate:
@@ -159,7 +159,7 @@ stages:
       size: 28866
     - path: models/model
       hash: md5
-      md5: 61f27a96bb3d4e479f98afd9b1a40543.dir
+      md5: 710099bd51f0354c2c0ad31996338d9d.dir
       size: 282185
       nfiles: 5
     - path: src/evaluate.py
