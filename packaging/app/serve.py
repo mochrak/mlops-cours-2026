@@ -119,3 +119,6 @@ def predict(req: PredictRequest):
             Prediction(probability=float(p), prediction=int(p >= THRESHOLD)) for p in proba
         ],
     )
+
+
+# Lab 6 : déployé par git push (GitOps, Argo CD)
