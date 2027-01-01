@@ -23,9 +23,16 @@ grafana:
       url: http://loki.monitoring:3100
       jsonData:
         maxLines: 1000
+  # Image classique (pas « distroless ») : make check-m7 exécute `test -f` dans le conteneur.
+  image:
+    registry: docker.io
+    repository: grafana/grafana
+    tag: "13.2.3"
+  # Grafana 13 indexe ses dashboards : avec 384Mi et sans limite CPU, il redémarrait et
+  # saturait un nœud (voir reports/rapport-m7.md, incidents).
   resources:
-    requests: {cpu: 50m, memory: 128Mi}
-    limits: {memory: 384Mi}
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "2", memory: 768Mi}
 alertmanager:
   alertmanagerSpec:
     # Les AlertmanagerConfig (étape 8) s'appliquent à toutes les alertes, quel que soit
