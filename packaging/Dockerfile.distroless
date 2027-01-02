@@ -16,6 +16,8 @@ ENV PATH="/opt/venv/bin:$PATH"
 RUN python -m venv /opt/venv
 COPY packaging/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
+# Trivy (Lab 8) : setuptools 70.3.0 embarqué par le venv a une CVE HIGH corrigée en 78.1.1.
+RUN pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
 
 # --- Stage 2 : runtime distroless (pas de shell, pas d'apt, utilisateur nonroot) -------
 FROM dhi.io/python:3.12-debian13 AS runtime
